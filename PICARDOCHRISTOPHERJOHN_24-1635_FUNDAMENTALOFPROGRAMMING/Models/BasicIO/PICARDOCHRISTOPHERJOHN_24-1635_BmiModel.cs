@@ -1,15 +1,9 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.BasicIO;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_BmiModel
 {
-    [Required]
-    [Range(1.0, 500.0)]
     public double? Weight { get; set; }
 
-    [Required]
-    [Range(50.0, 300.0)]
     public double? Height { get; set; }
 
     public string? Result { get; private set; }

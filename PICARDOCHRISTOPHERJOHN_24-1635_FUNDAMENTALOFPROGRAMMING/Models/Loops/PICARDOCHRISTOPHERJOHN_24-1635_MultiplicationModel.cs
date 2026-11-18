@@ -1,11 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.Loops;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_MultiplicationModel
 {
-    [Required]
-    [Range(1, 100)]
     public int? Number { get; set; }
 
     public string? Result { get; private set; }

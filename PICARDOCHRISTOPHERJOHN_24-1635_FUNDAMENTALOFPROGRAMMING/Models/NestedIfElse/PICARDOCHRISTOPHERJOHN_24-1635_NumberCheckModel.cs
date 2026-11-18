@@ -1,12 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.NestedIfElse;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_NumberCheckModel
 {
-    [Required]
-    [Display(Name = "Number")]
-    [Range(-1000000, 1000000)]
     public int? Value { get; set; }
 
     public string? Result { get; private set; }

@@ -1,11 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.BasicIO;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_CircleModel
 {
-    [Required]
-    [Range(0.01, 1000000)]
     public double? Radius { get; set; }
 
     public string? Result { get; private set; }

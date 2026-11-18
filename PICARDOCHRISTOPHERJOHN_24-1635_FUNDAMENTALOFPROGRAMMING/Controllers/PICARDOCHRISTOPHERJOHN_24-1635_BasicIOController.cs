@@ -37,7 +37,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController : Controller
             }
         }
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel { Calculator = Calculator });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel();
+        pageModel.Calculator = Calculator;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", pageModel);
     }
 
     [HttpPost("/bmi")]
@@ -46,7 +48,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController : Controller
         if (ModelState.IsValid)
             Bmi.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel { Bmi = Bmi });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel();
+        pageModel.Bmi = Bmi;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", pageModel);
     }
 
     [HttpPost("/temperature")]
@@ -55,7 +59,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController : Controller
         if (ModelState.IsValid)
             Temperature.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel { Temperature = Temperature });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel();
+        pageModel.Temperature = Temperature;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", pageModel);
     }
 
     [HttpPost("/greeting")]
@@ -64,7 +70,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController : Controller
         if (ModelState.IsValid)
             Greeting.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel { Greeting = Greeting });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel();
+        pageModel.Greeting = Greeting;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", pageModel);
     }
 
     [HttpPost("/circle")]
@@ -73,7 +81,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController : Controller
         if (ModelState.IsValid)
             Circle.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel { Circle = Circle });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOPageModel();
+        pageModel.Circle = Circle;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_basicio", pageModel);
     }
 
     [Route("/error")]

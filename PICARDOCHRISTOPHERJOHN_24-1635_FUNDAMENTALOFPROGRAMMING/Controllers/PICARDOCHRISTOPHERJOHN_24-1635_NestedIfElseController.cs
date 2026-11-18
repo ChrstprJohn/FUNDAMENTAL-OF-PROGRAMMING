@@ -17,7 +17,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController : Controller
         if (ModelState.IsValid)
             Number.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel { Number = Number });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel();
+        pageModel.Number = Number;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", pageModel);
     }
 
     [HttpPost("/grade")]
@@ -26,7 +28,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController : Controller
         if (ModelState.IsValid)
             Grade.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel { Grade = Grade });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel();
+        pageModel.Grade = Grade;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", pageModel);
     }
 
     [HttpPost("/age")]
@@ -35,7 +39,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController : Controller
         if (ModelState.IsValid)
             Age.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel { Age = Age });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel();
+        pageModel.Age = Age;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", pageModel);
     }
 
     [HttpPost("/largest-of-three")]
@@ -44,7 +50,9 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController : Controller
         if (ModelState.IsValid)
             Largest.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel { Largest = Largest });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel();
+        pageModel.Largest = Largest;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", pageModel);
     }
 
     [HttpPost("/sign-and-parity")]
@@ -53,6 +61,8 @@ public class PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController : Controller
         if (ModelState.IsValid)
             Parity.Calculate();
 
-        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel { Parity = Parity });
+        var pageModel = new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElsePageModel();
+        pageModel.Parity = Parity;
+        return View("PICARDOCHRISTOPHERJOHN_24-1635_nestedifelse", pageModel);
     }
 }

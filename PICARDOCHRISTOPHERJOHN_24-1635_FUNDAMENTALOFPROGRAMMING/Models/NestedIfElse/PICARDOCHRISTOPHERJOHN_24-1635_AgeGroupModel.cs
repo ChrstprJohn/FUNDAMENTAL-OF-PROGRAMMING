@@ -1,12 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.NestedIfElse;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_AgeGroupModel
 {
-    [Required]
-    [Display(Name = "Age")]
-    [Range(0, 120)]
     public int? Years { get; set; }
 
     public string? Result { get; private set; }

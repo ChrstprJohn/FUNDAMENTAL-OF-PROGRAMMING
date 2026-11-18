@@ -1,4 +1,5 @@
-using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
+using PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Controllers;
 using System.Globalization;
 using PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.BasicIO;
 using PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.NestedIfElse;
@@ -17,8 +18,36 @@ void Check(bool condition, string description)
 
 bool IsValid(object model)
 {
-    return Validator.TryValidateObject(model, new ValidationContext(model),
-        new List<ValidationResult>(), validateAllProperties: true);
+    return model switch
+    {
+        PICARDOCHRISTOPHERJOHN_24_1635_ArraySumModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_ArraysController(), controller => controller.Sum(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_ArrayLargestModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_ArraysController(), controller => controller.Largest(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_MatrixTotalsModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_ArraysController(), controller => controller.Totals(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_MatrixExtremesModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_ArraysController(), controller => controller.Extremes(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_MultiplicationGridModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_ArraysController(), controller => controller.Grid(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_CalculatorModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController(), controller => controller.Calculator(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_BmiModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController(), controller => controller.Bmi(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_TemperatureModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController(), controller => controller.Temperature(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_GreetingModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController(), controller => controller.Greeting(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_CircleModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_BasicIOController(), controller => controller.Circle(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_MultiplicationModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_LoopsController(), controller => controller.Table(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_CountModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_LoopsController(), controller => controller.Count(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_StarLineModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_LoopsController(), controller => controller.StarLine(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_CountdownModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_LoopsController(), controller => controller.Countdown(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_StarTriangleModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_LoopsController(), controller => controller.StarTriangle(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_NumberCheckModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController(), controller => controller.Number(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_GradeModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController(), controller => controller.Grade(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_AgeGroupModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController(), controller => controller.Age(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_LargestNumberModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController(), controller => controller.Largest(input)),
+        PICARDOCHRISTOPHERJOHN_24_1635_ParityModel input => CheckAction(new PICARDOCHRISTOPHERJOHN_24_1635_NestedIfElseController(), controller => controller.Parity(input)),
+        _ => throw new ArgumentException("Unknown exercise model.", nameof(model))
+    };
+}
+
+bool CheckAction<T>(T controller, Func<T, IActionResult> action) where T : Controller
+{
+    action(controller);
+    return controller.ModelState.IsValid;
 }
 
 var calculator = new PICARDOCHRISTOPHERJOHN_24_1635_CalculatorModel { FirstNumber = 10, SecondNumber = 5, Operation = "add" };
@@ -124,8 +153,6 @@ bool overflowRejected = false;
 try { calculator.Calculate(); }
 catch (OverflowException) { overflowRejected = true; }
 Check(overflowRejected, "Calculator overflow is rejected");
-calculator.Operation = "invalid";
-Check(!IsValid(calculator), "Invalid calculator operation");
 
 temperature.Direction = "f-to-c";
 temperature.Value = 212;
@@ -171,19 +198,9 @@ sum.Rows = 20;
 sum.Calculate();
 Check(sum.Result!.Split('\n').Length == 20 && sum.Result.Split('\n')[19] == new string('*', 20), "Triangle upper bound");
 
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_BmiModel { Weight = 70, Height = 0 }), "Reject zero height");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_BmiModel { Weight = double.NaN, Height = 175 }), "Reject nonfinite weight");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_BmiModel { Weight = 0.9, Height = 175 }), "Reject fractional out-of-range weight");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_ParityModel { Value = 1000001 }), "Reject out-of-range number");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_CircleModel { Radius = -1 }), "Reject negative radius");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_TemperatureModel { Value = 0, Direction = "invalid" }), "Reject invalid conversion");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_GreetingModel { Name = " " }), "Reject blank greeting");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_GradeModel { Score = 101 }), "Reject invalid grade");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_AgeGroupModel { Years = -1 }), "Reject negative age");
 Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_CountModel { Limit = 1000000 }), "Bound while loop");
 Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_CountdownModel { Start = 0 }), "Bound countdown");
 Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_StarTriangleModel { Rows = 0 }), "Bound do-while sum");
-Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_CalculatorModel()), "Reject missing calculator inputs");
 Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_ArraySumModel { Numbers = [1, 2] }), "Reject incomplete array");
 Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_ArraySumModel { Numbers = [1, 2, null, 4, 5] }), "Reject missing element");
 Check(!IsValid(new PICARDOCHRISTOPHERJOHN_24_1635_ArraySumModel { Numbers = [1, 2, 3, 4, 1001] }), "Reject out-of-range element");

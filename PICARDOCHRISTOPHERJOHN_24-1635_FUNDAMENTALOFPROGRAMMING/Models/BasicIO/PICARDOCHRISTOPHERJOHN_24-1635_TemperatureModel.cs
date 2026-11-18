@@ -1,16 +1,9 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.BasicIO;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_TemperatureModel
 {
-    [Required]
-    [Display(Name = "Temperature")]
-    [Range(-1000000.0, 1000000.0)]
     public double? Value { get; set; }
 
-    [Required]
-    [RegularExpression("^(c-to-f|f-to-c)$", ErrorMessage = "Choose a valid conversion.")]
     public string Direction { get; set; } = "c-to-f";
 
     public string? Result { get; private set; }

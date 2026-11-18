@@ -1,26 +1,10 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.Arrays;
 
-public class PICARDOCHRISTOPHERJOHN_24_1635_MatrixExtremesModel : IValidatableObject
+public class PICARDOCHRISTOPHERJOHN_24_1635_MatrixExtremesModel
 {
     public int?[] Cells { get; set; } = [10, 20, 30, 40];
     public string? ArrayContents { get; private set; }
     public string? Result { get; private set; }
-
-    public IEnumerable<ValidationResult> Validate(ValidationContext context)
-    {
-        if (Cells == null || Cells.Length != 4)
-        {
-            yield return new ValidationResult("Fill all four array cells.", ["Cells[0]"]);
-            yield break;
-        }
-        for (int index = 0; index < Cells.Length; index++)
-        {
-            if (!Cells[index].HasValue || Cells[index] < -1000 || Cells[index] > 1000)
-                yield return new ValidationResult("Enter a whole number from -1000 to 1000.", [$"Cells[{index}]"]);
-        }
-    }
 
     private int[,] PopulateArray()
     {

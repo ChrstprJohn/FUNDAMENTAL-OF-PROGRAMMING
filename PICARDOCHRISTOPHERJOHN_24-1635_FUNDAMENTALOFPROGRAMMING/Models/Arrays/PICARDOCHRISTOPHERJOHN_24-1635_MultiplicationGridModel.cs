@@ -1,14 +1,8 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.Arrays;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_MultiplicationGridModel
 {
-    [Required]
-    [Range(1, 10)]
     public int? Rows { get; set; } = 10;
-    [Required]
-    [Range(1, 10)]
     public int? Columns { get; set; } = 10;
     public string? ArrayContents { get; private set; }
     public string? Result { get; private set; }

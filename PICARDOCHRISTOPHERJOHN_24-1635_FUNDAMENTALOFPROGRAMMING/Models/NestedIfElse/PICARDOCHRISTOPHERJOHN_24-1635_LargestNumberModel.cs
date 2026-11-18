@@ -1,19 +1,11 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.NestedIfElse;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_LargestNumberModel
 {
-    [Required]
-    [Range(-1000000, 1000000)]
     public int? First { get; set; }
 
-    [Required]
-    [Range(-1000000, 1000000)]
     public int? Second { get; set; }
 
-    [Required]
-    [Range(-1000000, 1000000)]
     public int? Third { get; set; }
 
     public string? Result { get; private set; }

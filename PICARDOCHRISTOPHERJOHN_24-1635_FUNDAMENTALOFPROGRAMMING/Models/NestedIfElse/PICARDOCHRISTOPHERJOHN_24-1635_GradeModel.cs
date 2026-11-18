@@ -1,12 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace PICARDOCHRISTOPHERJOHN_24_1635_FUNDAMENTALOFPROGRAMMING.Models.NestedIfElse;
 
 public class PICARDOCHRISTOPHERJOHN_24_1635_GradeModel
 {
-    [Required]
-    [Display(Name = "Grade")]
-    [Range(0, 100)]
     public int? Score { get; set; }
 
     public string? Result { get; private set; }
